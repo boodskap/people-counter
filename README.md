@@ -6,6 +6,10 @@ A small box above a door that counts how many people go in, how many go out, and
 |---|---|
 | ![Front of the people counter: battery pack at the top with its turning bar, lid with the name below](docs/images/front.png) | ![Underside of the case with the opening for the distance sensor](docs/images/from_below.png) |
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -152,9 +156,7 @@ Leave the sensor board's XSHUT and GPIO1 pins open. The radio board uses D1 to D
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#people-counter).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change.
 
