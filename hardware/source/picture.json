@@ -1,0 +1,260 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "lock": "teal",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio:90",
+  "sensor": "board",
+  "plug": "grey"
+ },
+ "cutaway": {
+  "turn": {
+   "z": 180,
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "pack",
+   "case"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 20.6,
+   "remove": "+"
+  },
+  "hide": [
+   "lock"
+  ],
+  "view": [
+   0.38,
+   -1,
+   0.05
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     230,
+     150,
+     40
+    ],
+    "at": [
+     0,
+     55,
+     -20.2
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "wall_side",
+    "box": [
+     25,
+     50,
+     40
+    ],
+    "at": [
+     102.5,
+     155,
+     -20.2
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "wall_side_2",
+    "box": [
+     25,
+     50,
+     40
+    ],
+    "at": [
+     -102.5,
+     155,
+     -20.2
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "door_frame",
+    "box": [
+     180,
+     8,
+     40.4
+    ],
+    "at": [
+     0,
+     134,
+     -20.2
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "frame_side",
+    "box": [
+     8,
+     42,
+     40.4
+    ],
+    "at": [
+     86,
+     159,
+     -20.2
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "frame_side_2",
+    "box": [
+     8,
+     42,
+     40.4
+    ],
+    "at": [
+     -86,
+     159,
+     -20.2
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "cable_in",
+    "cylinder": [
+     1.8,
+     18
+    ],
+    "axis": "x",
+    "at": [
+     -25,
+     66,
+     11
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_up",
+    "cylinder": [
+     1.8,
+     10
+    ],
+    "axis": "z",
+    "at": [
+     -33,
+     66,
+     15
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_out",
+    "cylinder": [
+     1.8,
+     82
+    ],
+    "axis": "x",
+    "at": [
+     -74,
+     66,
+     18.4
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "sensor": [
+    "Distance sensor",
+    "looks down in two views"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "counts and reports"
+   ],
+   "plug": [
+    "USB plug",
+    "from a phone charger"
+   ],
+   "cell": [
+    "LiPo battery",
+    "for power cuts",
+    "l"
+   ],
+   "charger": [
+    "Charger board",
+    "in the pack"
+   ],
+   "case": [
+    "Case",
+    "screwed to the wall"
+   ],
+   "door_frame": [
+    "Door, drawn small",
+    "people walk below"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "plug"
+  ],
+  "view": [
+   0.5,
+   -1,
+   0.75
+  ],
+  "rows": [
+   "lock",
+   [
+    "lid",
+    "pack"
+   ],
+   [
+    "radio",
+    "sensor",
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
+   ],
+   "lid": [
+    "Lid",
+    "printed, 4 screws"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "sensor": [
+    "Distance sensor",
+    "VL53L1X board, 25 x 10.5 mm"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C, protected"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed, 3 screws"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ]
+  }
+ }
+}

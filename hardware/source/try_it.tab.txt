@@ -1,0 +1,398 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "hallway",
+  "wall": "2.6 m"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "2.12 m"
+  ],
+  "turn": [
+   "-90 deg",
+   0,
+   "180 deg"
+  ]
+ },
+ "props": {
+  "wall": {
+   "material": "concrete",
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "2600 mm",
+      "110 mm",
+      "2700 mm"
+     ],
+     "at": [
+      "-1770 mm",
+      "56 mm",
+      "1350 mm"
+     ],
+     "color": "#e7e3da"
+    },
+    {
+     "box": [
+      "2600 mm",
+      "110 mm",
+      "2700 mm"
+     ],
+     "at": [
+      "1770 mm",
+      "56 mm",
+      "1350 mm"
+     ],
+     "color": "#e7e3da"
+    },
+    {
+     "box": [
+      "940 mm",
+      "110 mm",
+      "650 mm"
+     ],
+     "at": [
+      0,
+      "56 mm",
+      "2375 mm"
+     ],
+     "color": "#e7e3da"
+    }
+   ]
+  },
+  "door frame": {
+   "material": "Oak",
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "40 mm",
+      "112 mm",
+      "2050 mm"
+     ],
+     "at": [
+      "-450 mm",
+      "57 mm",
+      "1025 mm"
+     ],
+     "color": "#a9794e"
+    },
+    {
+     "box": [
+      "40 mm",
+      "112 mm",
+      "2050 mm"
+     ],
+     "at": [
+      "450 mm",
+      "57 mm",
+      "1025 mm"
+     ],
+     "color": "#a9794e"
+    },
+    {
+     "box": [
+      "860 mm",
+      "112 mm",
+      "40 mm"
+     ],
+     "at": [
+      0,
+      "57 mm",
+      "2030 mm"
+     ],
+     "color": "#a9794e"
+    }
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "near_l": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     -0.1564,
+     0.9831,
+     0.0947
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   },
+   "near_m": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     0.0,
+     0.9954,
+     0.0958
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   },
+   "near_r": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     0.1564,
+     0.9831,
+     0.0947
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   },
+   "far_l": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     -0.1564,
+     0.9366,
+     0.3134
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   },
+   "far_m": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     0.0,
+     0.9483,
+     0.3173
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   },
+   "far_r": {
+    "distance": [
+     "design",
+     0,
+     "86 mm",
+     "11 mm"
+    ],
+    "toward": [
+     0.1564,
+     0.9366,
+     0.3134
+    ],
+    "beam": "6 deg",
+    "reach": "2.2 m"
+   }
+  },
+  "loop": {
+   "near": "min(near_l, near_m, near_r) < 1.25 m",
+   "far": "min(far_l, far_m, far_r) < 1.25 m",
+   "somebody": "max(near, far)",
+   "first": "if(rose(somebody), near - far, first)",
+   "both": "if(rose(somebody), 0, max(both, near * far))",
+   "last": "if(somebody, far - near, last)",
+   "gone": "rose(not(somebody)) * both",
+   "came": "gone * is(first, 1) * is(last, 1)",
+   "went": "gone * is(first, -1) * is(last, -1)",
+   "people_in": "people_in + came",
+   "people_out": "people_out + went",
+   "inside": "max(0, inside + came - went)"
+  },
+  "outputs": []
+ },
+ "readouts": [
+  {
+   "name": "Inside",
+   "signal": "inside",
+   "unit": "people"
+  },
+  {
+   "name": "In",
+   "signal": "people_in",
+   "unit": "today"
+  },
+  {
+   "name": "Out",
+   "signal": "people_out",
+   "unit": "today"
+  }
+ ],
+ "camera": {
+  "from": [
+   "-20 deg",
+   "6 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1520 mm"
+  ],
+  "span": "3 m"
+ },
+ "scenes": [
+  {
+   "title": "In and out",
+   "duration": "13 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "8 deg <= case.tilt <= 16 deg"
+   ],
+   "actors": {
+    "ann": {
+     "model": "woman",
+     "at": [
+      "-80 mm",
+      "1500 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "4 s",
+     "actor": "ann",
+     "to": [
+      "0 mm",
+      "-1300 mm",
+      0
+     ],
+     "button": "Walk in"
+    },
+    {
+     "t": "7 s",
+     "for": "4 s",
+     "actor": "ann",
+     "to": [
+      "0 mm",
+      "1500 mm",
+      0
+     ],
+     "button": "Walk out"
+    }
+   ]
+  },
+  {
+   "title": "Turn round",
+   "duration": "9 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "8 deg <= case.tilt <= 16 deg"
+   ],
+   "actors": {
+    "ann": {
+     "model": "man",
+     "at": [
+      "0 mm",
+      "1500 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "3 s",
+     "actor": "ann",
+     "to": [
+      "0 mm",
+      "-60 mm",
+      0
+     ],
+     "button": "Look in and leave"
+    },
+    {
+     "t": "4.5 s",
+     "for": "3 s",
+     "actor": "ann",
+     "to": [
+      "0 mm",
+      "1500 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two at once",
+   "duration": "8 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "8 deg <= case.tilt <= 16 deg"
+   ],
+   "actors": {
+    "ann": {
+     "model": "woman",
+     "at": [
+      "-215 mm",
+      "1500 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    },
+    "ben": {
+     "model": "woman",
+     "at": [
+      "215 mm",
+      "1500 mm",
+      0
+     ],
+     "facing": "-90 deg"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "4 s",
+     "actor": "ann",
+     "to": [
+      "-215 mm",
+      "-1300 mm",
+      0
+     ],
+     "button": "Walk in side by side"
+    },
+    {
+     "t": "0.5 s",
+     "for": "4 s",
+     "actor": "ben",
+     "to": [
+      "215 mm",
+      "-1300 mm",
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
